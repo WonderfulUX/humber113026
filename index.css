@@ -3,20 +3,26 @@
 ::before {
     margin: 0;
     padding: 0;
-    box-sizing: content-box;
+    box-sizing: border-box;
 }
 
 /* * {
     border: 1px solid red;
 } */
 
+
 :root {
     --textColor: white;
     --black: #111;
     --blue: #170033;
-    --lightblue: hsl(204, 75%, 60%);
+    --lightblue: #4ca8e6;
     --orange: #ffa500;
-    --backgroundColor: linear-gradient(to bottom, var(--black), var(--blue));
+    --backgroundColor: url('./bg-pattern.svg'), linear-gradient(to bottom, var(--black), var(--blue));
+}
+
+*::selection {
+    background: var(--orange);
+    color: var(--blue);
 }
 
 a {
@@ -41,7 +47,7 @@ header {
     padding: 0 40px;
     justify-content: space-between;
     align-items: center;
-    height: 60px;
+    height: 80px;
 }
 
 ul {
@@ -52,11 +58,41 @@ ul {
 }
 
 #logo-substitute {
-    font-weight: 700;
-    padding: 10px;
-    background: var(--lightblue);
-    border-radius: 4px;
+    padding-right: 20px;
+    color: var(--lightblue);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    position: relative;
+    transition: background-color .2s linear, color .2s linear;
+}
+
+#logo-substitute::before {
+    content: '';
+    display: block;
+    position: absolute;
+    left: 0;
+    top: 50%;
+    translate: 0 -50%;
+    width: 100%;
+    height: 60%;
+    border: 2px solid;
+    background: var(--blue);
+    border-radius: 30px;
+    z-index: -1;
+    transition: background-color .2s linear;
+}
+
+#logo-substitute:hover {
     color: var(--blue);
+}
+
+#logo-substitute:hover::before {
+    background: var(--orange);
+}
+
+#logo-substitute img {
+    border-radius: 50%;
 }
 
 .nav-link a {
@@ -64,9 +100,23 @@ ul {
     width: 60px;
     line-height: 60px;
     text-align: center;
+    transition: color .2s linear, filter .2s linear;
 }
 
 .nav-link a:hover {
     color: var(--orange);
     filter: drop-shadow(0 0 4px var(--orange));
+}
+
+#hero {
+    padding-top: 20vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+h1 {
+    text-transform: uppercase;
+    letter-spacing: 20%;
+    margin-bottom: 50px;
 }
