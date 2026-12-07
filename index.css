@@ -51,8 +51,8 @@ input[type="submit"] {
 
 input,
 select {
-    line-height: 30px;
-    height: 30px;
+    line-height: 40px;
+    height: 40px;
 }
 
 input,
@@ -60,10 +60,19 @@ textarea {
     padding: 10px;
 }
 
+label {
+    line-height: 24px;
+}
+
 input:focus,
 select:focus,
 textarea:focus {
     outline: 1px solid var(--orange);
+}
+
+textarea {
+    resize: none;
+    height: 6lh;
 }
 
 button,
@@ -98,7 +107,8 @@ header {
 
 header,
 h1,
-h2 {
+h2,
+h3 {
     font-family: "Anonymous Pro", monospace;
 }
 
@@ -157,6 +167,7 @@ img {
     line-height: 60px;
     text-align: center;
     transition: color .2s linear, filter .2s linear;
+    font-size: 17px;
 }
 
 .nav-link a:hover {
@@ -169,7 +180,7 @@ h1 {
     text-transform: uppercase;
     letter-spacing: 20%;
     margin-bottom: 50px;
-    font-size: 40px;
+    font-size: clamp(40px, 5vw, 80px);
     text-align: center;
 }
 
@@ -178,7 +189,7 @@ h1 {
     display: grid;
     grid-template-columns: repeat(auto-fill, 320px);
     grid-template-rows: auto;
-    gap: 30px;
+    gap: 50px;
     justify-content: center;
     margin-bottom: 80px;
 }
@@ -202,7 +213,7 @@ h2 {
 }
 
 article:hover {
-    box-shadow: 0 0 16px 8px #FFFFFF30;
+    box-shadow: 0 0 8px 2px var(--orange);
 }
 
 article button:hover {
@@ -239,7 +250,6 @@ button {
 input[type="submit"] {
     background: var(--black);
     color: var(--textColor);
-    width: 330px;
     line-height: 48px;
     height: 48px;
     font-size: 16px;
@@ -253,4 +263,73 @@ input[type="submit"] {
     background: var(--textColor);
     color: var(--blue);
     margin-bottom: 100px;
+}
+
+#contact h2 {
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+form {
+    display: grid;
+    width: 600px;
+    margin: 0 auto;
+    grid-template-columns: 30px 1fr 1fr 30px;
+    grid-template-rows: repeat(3, auto);
+    justify-content: center;
+    gap: 20px;
+    grid-template-areas: ". fname lname ."
+        ". subject message ."
+        ". button button .";
+}
+
+form div * {
+    display: inline-block;
+    width: 100%;
+}
+
+.form-fname {
+    grid-area: fname;
+}
+
+.form-lname {
+    grid-area: lname;
+}
+
+.form-subject {
+    grid-area: subject;
+}
+
+.form-message {
+    grid-area: message;
+}
+
+[type="submit"] {
+    grid-area: button;
+    /* width: 100%; */
+}
+
+@media screen and (max-width:750px) {
+    form {
+        display: flex;
+        align-items: center;
+        flex-direction: column;
+        width: 100%;
+    }
+
+    form div,
+    input[type="submit"] {
+        width: 100%;
+        max-width: 300px;
+    }
+}
+
+@media screen and (max-width:650px) {
+    nav {
+        display: none;
+    }
+
+    #contact {
+        padding: 20px;
+    }
 }
