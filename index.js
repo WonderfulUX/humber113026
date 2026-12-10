@@ -21,11 +21,18 @@ const DATA = [
         description: 'Spanning 7,400 acres of the Sahara Desert in Morocco, the Noor Solar Power Station near the city of Ouarzazate is one of the largest and most innovative solar power facilities in the world.',
     }
 ]
-let HTMLcards = ''
+
 const grid = document.querySelector('#grid')
 
-const createDynamicCards = () => {
-    DATA.forEach(project => {
+const createDynamicCards = (dataArray) => {
+    grid.innerHTML = ''
+    HTMLcards = buildGridHTMLcontent(dataArray)
+    grid.innerHTML = HTMLcards
+}
+
+function buildGridHTMLcontent(projects) {
+    let HTMLcards = ''
+    projects.forEach(project => {
         HTMLcards +=
             `<article>
                 <img width="320" height="320" class="article-img" src="${project.image}"
@@ -38,7 +45,16 @@ const createDynamicCards = () => {
                 <button>View project</button>
             </article>`
     })
-    grid.innerHTML = HTMLcards
+    return HTMLcards
 }
 
-createDynamicCards()
+createDynamicCards(DATA)
+
+const search = document.querySelector("#filter input[type='text']")
+search.addEventListener('keyup', (e) => {
+    const filtervalue = e.target.value
+    const filteredData = DATA.filter(project => project.title.toLowerCase().includes(filtervalue))
+
+    createDynamicCards(filteredData)
+})
+

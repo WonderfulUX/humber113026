@@ -185,8 +185,12 @@ h1 {
     text-align: center;
 }
 
-#grid {
+#project-container {
+    min-height: 300px;
     padding: 0 80px;
+}
+
+#grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, 320px);
     grid-template-rows: auto;
@@ -310,15 +314,45 @@ form div * {
     /* width: 100%; */
 }
 
-/* .nav-menu-toggle {
-    position: relative;
-    z-index: 5;
-    display: none;
+#filter {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 30px;
+    border-radius: 10px;
+    margin-bottom: 50px;
 }
 
-.nav-menu-toggle svg {
-    fill: var(--lightblue);
-} */
+#filter::placeholder {
+    color: var(--blue);
+    font-style: italic;
+}
+
+#filter input {
+    width: 300px;
+}
+
+#filter input[type='text'] {
+    min-width: 250px;
+    height: 48px;
+    padding: 5px 10px;
+}
+
+#filter input[type='text']:focus {
+    outline: 2px solid var(--orange);
+    box-shadow: 0 0 12px var(--orange);
+}
+
+.notFound {
+    font-size: clamp(16px, 3vw, 40px);
+    color: orange;
+    text-align: center;
+    margin-bottom: 100px;
+}
+
+.notFound.dnone {
+    display: none;
+}
 
 @media screen and (max-width:750px) {
     form {
@@ -360,5 +394,9 @@ form div * {
 
     .nav-menu-toggle {
         display: unset;
+    }
+
+    #project-container {
+        padding: 0 20px;
     }
 }
