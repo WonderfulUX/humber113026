@@ -23,11 +23,21 @@ const DATA = [
 ]
 
 const grid = document.querySelector('#grid')
+const notFoundMessage = document.querySelector('.notFound')
+const resultsMessage = document.querySelector('.indicator')
 
 const createDynamicCards = (dataArray) => {
     grid.innerHTML = ''
-    HTMLcards = buildGridHTMLcontent(dataArray)
-    grid.innerHTML = HTMLcards
+    if (dataArray.length > 0) {
+        notFoundMessage.classList.add('dnone')
+        resultsMessage.innerText = `${dataArray.length} project${dataArray.length > 1 ? 's' : ''} found`
+        HTMLcards = buildGridHTMLcontent(dataArray)
+        grid.innerHTML = HTMLcards
+    }
+    else {
+        notFoundMessage.classList.remove('dnone')
+        resultsMessage.innerText = `${dataArray.length} project found`
+    }
 }
 
 function buildGridHTMLcontent(projects) {
