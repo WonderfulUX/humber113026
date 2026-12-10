@@ -62,7 +62,7 @@ createDynamicCards(DATA)
 
 const search = document.querySelector("#filter input[type='text']")
 search.addEventListener('keyup', (e) => {
-    const filtervalue = e.target.value
+    const filtervalue = e.target.value.toLowerCase()
     const filteredData = DATA.filter(project => project.title.toLowerCase().includes(filtervalue))
 
     createDynamicCards(filteredData)
