@@ -8,14 +8,14 @@ const DATA = [
     },
     {
         title: 'Solar Lamp',
-        image: './solarlamp.jpg',
+        image: './solarlamp.webp',
         altText: 'Bottle light bulbs, one of the 10 innovations that are changing the world',
         category: 'Energy',
         description: 'Bringing sustainable lighting to communities is the goal of “A Liter of Light”. This project open sources a simple and innovative technology to create affordable solar light bulbs.',
     },
     {
         title: 'Solar Power Station',
-        image: './innovation-2.png',
+        image: './innovation-2.webp',
         altText: 'A rendering of the Noor solar reflectors and central tower of the Noor Ouarzazate Solar Power Station',
         category: 'Energy',
         description: 'Spanning 7,400 acres of the Sahara Desert in Morocco, the Noor Solar Power Station near the city of Ouarzazate is one of the largest and most innovative solar power facilities in the world.',
@@ -45,7 +45,7 @@ function buildGridHTMLcontent(projects) {
     projects.forEach(project => {
         HTMLcards +=
             `<article>
-                <img width="320" height="320" class="article-img" src="${project.image}"
+                <img width="320" height="320" class="article-img" src="${project.image}" fetchpriority=high
                     alt="A rendering of the Noor solar reflectors and central tower of the Noor Ouarzazate Solar Power Station">
                 <div class="article-content">
                     <h2 class="article-title">${project.title}</h2>
